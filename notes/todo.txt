@@ -3,19 +3,13 @@
 =============\
 
 
-* Make inv tab and other tabs automatically refresh when something changes in db
-* Make separate stacklayouts for all menus, but toggle visibility.
-
-* buttons for "add to inventory" and "leave behind"
-
-
-change text to "hint" on text_input?
+Change "Bring with me" and "Leave behind" buttons if discovery is not an item
 
 Make encounterables
 
 ===
 
-UI Thoughts
+USER INTERFACE
 
 
 - DISTINGUISH CATEGORIES
@@ -45,15 +39,13 @@ UI Thoughts
 ============
 NEXT STEPS:
 
-- add items found to playerinventory
 - flesh out inventory
-    - display items
+    - distinguish items and categories
     - remove items
-    - allow multiple of same item
-    - show item count
 
-- add questlog
 - add quests to questlog
+- add stats
+- add settings
 
 - add encounter functionality
 

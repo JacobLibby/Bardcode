@@ -283,6 +283,10 @@ class BackgroundButton(ButtonBehavior, Label):
             print("not adding this to inventory, leaving it behind")
             sLI = StackLayoutInv()
             sLI.print_children()
+        elif self.text == "ADD to quest log":
+            pass
+        elif self.text == "REJECT this quest":
+            pass
 
 
 
