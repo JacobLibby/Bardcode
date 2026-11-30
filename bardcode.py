@@ -677,7 +677,9 @@ class BoxLayoutExample(BoxLayout):
         pass
     def on_text_validate(self,widget):
         self.validated_text = widget.text
+        self.focus = True
         gen = discoveryGen.discovery()
+        
         discoveryName, discoveryTable = gen.generateTable(self.validated_text)
         fetchD = gen.fetchDiscovery(discoveryName, discoveryTable)
         self.discoveryName, self.discoveryTable = discoveryName, discoveryTable
