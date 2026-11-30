@@ -1,3 +1,40 @@
+=================\
+=== NEXT STEPS ===\
+===================\
+
+- PLAYER INVENTORY
+    - distinguish items and categories
+    - remove items
+
+- QUESTS
+    - add quests to questlog
+
+- STATS
+    - add stats
+
+- SETTINGS
+    - add settings
+
+- ENCOUNTERS
+    - combat
+    - conversation trees
+
+
+
+==============\
+=== BACKLOG ===\
+================\
+
+- magic system
+
+- dragonlore
+
+- Character Customization
+    - Kin
+    - Class
+
+
+
 ===========\
 - UI + GUI -\
 =============\
@@ -36,21 +73,3 @@ USER INTERFACE
 
 
 
-============
-NEXT STEPS:
-
-- flesh out inventory
-    - distinguish items and categories
-    - remove items
-
-- add quests to questlog
-- add stats
-- add settings
-
-- add encounter functionality
-
-- magic system
-
-- dragonlore
-
-- conversation trees
