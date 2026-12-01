@@ -6,6 +6,7 @@ from kivy.uix.anchorlayout import AnchorLayout
 from kivy.uix.gridlayout import GridLayout
 from kivy.uix.stacklayout import StackLayout
 from kivy.uix.floatlayout import FloatLayout
+from kivy.uix.relativelayout import RelativeLayout
 from kivy.metrics import dp,sp
 from kivy.uix.scrollview import ScrollView
 from kivy.uix.pagelayout import PageLayout
@@ -308,6 +309,8 @@ class IconButton(ButtonBehavior, Image): ## ANCHOR layout > Button > Image
         src = self.source
         src_press = src[:-4] + "_pressed" + src[-4:]
         self.source = src_press
+        
+        print(self.parent)
         pass
 
     def on_release(self):
@@ -538,6 +541,19 @@ class StackLayoutInv(StackLayoutExample):
             self.add_widget(b_icon)
             self.add_widget(b_name)
             self.add_widget(b_count)
+
+            # b_icon = Image(source=icon_map[each[2]],pos_hint={"center":1},size_hint=(1,None),size=(1,dp(40)))#,color=color_map[each[2]])
+            # b_name = BackgroundButton(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.3,None),size=(1,dp(40)),opacity=.2)
+            # b_count = Button(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)),background_color=color_map[each[2]])
+            
+            # b_icon.bind(on_press=self.icon_button_pressed)
+            # b_icon.bind(on_release=self.icon_button_released)
+            # b_icon.add_widget(b_count)
+            # b_icon.add_widget(b_name)
+            # self.add_widget(b_icon)
+
+            
+            
             
     def labelPressed(self):
         print("Label has been pressed")
@@ -623,7 +639,8 @@ class StackLayoutSettings(StackLayoutExample):
 class AnchorLayoutExample(AnchorLayout):
     pass
 
-
+class StackLayoutIndex(BackgroundButton):
+    pass
 
 
 class BoxLayoutExample(BoxLayout):
