@@ -1,3 +1,4 @@
+
 MenuScreen:
     name: "menu" 
     
@@ -297,11 +298,15 @@ MenuScreen:
                 scroll_timeout:130
                 id:scrollViewInv
                 menu:"Inv"
-                StackLayoutInv:
+                GridLayoutInv:
                     id: StackLayoutInv
-                    # menu:"Inv"
                     size_hint:1,None
                     height:self.minimum_height
+                # StackLayoutInv:
+                #     id: StackLayoutInv
+                #     # menu:"Inv"
+                #     size_hint:1,None
+                #     height:self.minimum_height
                     
             ScrollViewQuests:
                 scroll_timeout:130
