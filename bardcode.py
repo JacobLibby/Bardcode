@@ -93,8 +93,9 @@ class ScrollViewExample(ScrollView):
         # print(self.menu)
 
     def on_menu(self):
-        print(f"SELF.ID: {self.id}")
-        print(f"SELF.MENU: {self.menu}")
+        # print(f"SELF.ID: {self.id}")
+        # print(f"SELF.MENU: {self.menu}")
+        pass
     #     print("INIT")
     #     super().__init__(**kwargs)
     #     self.orientation = "lr-tb"
@@ -221,8 +222,6 @@ class ScrollViewSettings(ScrollViewExample):
         self.hide_widget(self,dohide=True)
 
 
-class InventoryItem(FloatLayout):
-    pass
 
 
 class BoxLayoutHoldingScrollViews(BoxLayout):
@@ -247,9 +246,9 @@ class BoxLayoutHoldingScrollViews(BoxLayout):
 
 class BackgroundButton(ButtonBehavior, Label):
     def on_press(self):
-        print(f"BackgroundButton:on_press -- {self.text}")
+        # print(f"BackgroundButton:on_press -- {self.text}")
         if self.text == "BRING this with me":
-            print(f"add this to inventory --> pI.addToInventory({BardcodeApp.discoveryName}, {BardcodeApp.discoveryTable})")
+            # print(f"add this to inventory --> pI.addToInventory({BardcodeApp.discoveryName}, {BardcodeApp.discoveryTable})")
             pI = playerInventory.PlayerInventory()
             # print(f"StackLayoutExample().ids['StackLayoutExampleInv']: {StackLayoutExample().on_menu(StackLayoutExample.ids.StackLayoutExampleInv)}")
             # stack_inv = App.root.ids.StackLayoutExampleInv
@@ -269,7 +268,7 @@ class BackgroundButton(ButtonBehavior, Label):
             # StackLayoutInv.on_menu(any,any,any)
 
             # UPDATE INVENTORY
-            print(f"creating stackLayoutInv")
+            # print(f"creating stackLayoutInv")
             
             # sLI = StackLayoutInv()
             # sLI.test_add_widget()
@@ -282,7 +281,7 @@ class BackgroundButton(ButtonBehavior, Label):
             
             # 2. add widgets
         elif self.text == "LEAVE this behind":
-            print("not adding this to inventory, leaving it behind")
+            # print("not adding this to inventory, leaving it behind")
             sLI = StackLayoutInv()
             sLI.print_children()
         elif self.text == "ADD to quest log":
@@ -311,7 +310,7 @@ class IconButton(ButtonBehavior, Image): ## ANCHOR layout > Button > Image
         src_press = src[:-4] + "_pressed" + src[-4:]
         self.source = src_press
         
-        print(self.parent)
+        # print(self.parent)
         pass
 
     def on_release(self):
@@ -349,7 +348,7 @@ class StackLayoutExample(StackLayout):
     id = StringProperty()
 
     def __init__(self,**kwargs):
-        print("INIT")
+        # print("INIT")
         # super(StackLayoutExample,self).__init__(**kwargs) # 
         super().__init__(**kwargs)
         self.orientation = "lr-tb"
@@ -357,11 +356,11 @@ class StackLayoutExample(StackLayout):
 
 
     def on_menu(self,instance,value):
-        print("IN FUNCTION StackLayoutExample.on_menu()")
-        print(f"StackLayoutExample:SELF.MENU == {self.menu}")
-        print(self.menu)
+        # print("IN FUNCTION StackLayoutExample.on_menu()")
+        # print(f"StackLayoutExample:SELF.MENU == {self.menu}")
+        # print(self.menu)
         if self.menu == "Inv":
-            print("StackLayoutExample.on_menu()")
+            # print("StackLayoutExample.on_menu()")
             stackLI = GridLayoutInv()
             stackLI.on_menu()
             # color_map = {
@@ -389,35 +388,38 @@ class StackLayoutExample(StackLayout):
             #     self.add_widget(b_icon)
             #     self.add_widget(b_name)
             #     self.add_widget(b_count)
-            print("Show inv")
+            # print("Show inv")
             pass
         elif self.menu == "Quests":
-            print("Show quests")
+            # print("Show quests")
             list = ['Quest'] 
             for each in list:
-                print(each)
+                # print(each)
                 b = Button(text=str(each),size_hint=(1,None),size=(1,dp(40)),background_color="0000ff")
                 self.add_widget(b)
             # should quests be in player inventory?
 
         elif self.menu == "Stats":
-            print("Show stats")
+            # print("Show stats")
             list = ['Stats','Stats','Stats']
             for each in list:
-                print(each)
+                # print(each)
                 b = Button(text=str(each),size_hint=(1,None),size=(1,dp(40)),background_color="ff00ff")
                 self.add_widget(b)
 
 
     def labelPressed(self):
-        print("Label has been pressed")
-        print(f"label '' '' has been pressed")
+        # print("Label has been pressed")
+        # print(f"label '' '' has been pressed")
+        pass
 
     def icon_button_pressed(self,instance):
         print("PRESSED")
+        pass
 
     def icon_button_released(self,instance):
         print("RELEASED")
+        pass
         
     def update(self):
         print("StackLayoutExample:update()")
@@ -554,7 +556,8 @@ class StackLayoutInv(StackLayoutExample):
             # self.add_widget(b_icon)
 
             
-            
+    def on_press(self):
+        print("ON_PRESS")
             
     def labelPressed(self):
         print("Label has been pressed")
@@ -632,6 +635,20 @@ class StackLayoutInv(StackLayoutExample):
             wid.height, wid.width, wid.size_hint_x, wid.size_hint_y, wid.opacity, wid.disabled = 0, 0, None, None, 0, True
             # wid.opacity  = 0
     
+class InventoryItem(BoxLayout,Button):
+    ii_icon = Label()
+
+    def on_press(self):
+        print("InventoryIndex.on_press()")
+
+    def on_release(self):
+        print("InventoryIndex.on_release()")
+        
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        
+
+
 
 class GridLayoutExample(GridLayout):
     showing = StringProperty()
@@ -774,9 +791,9 @@ class GridLayoutInv(GridLayoutExample):
         print("GridLayoutInv.__init__()")
         # super(GridLayoutInv,self).__init__(**kwargs)
         super().__init__(**kwargs)
-        self.cols = 3
+        self.cols = 1 # CHANGED was 3
         self.on_menu(any,any)
-
+  
     def on_menu(self,instance,value):
         print("GridLayoutInv.on_menu()")
         color_map = {
@@ -794,21 +811,35 @@ class GridLayoutInv(GridLayoutExample):
         list = playerInventory.PlayerInventory().fetchInventory()
         self.clear_widgets()
         for each in list:
-            print(f"StackLayoutInv.on_menu() --> adding widget to inv: {each}")
+            """
+            # print(f"StackLayoutInv.on_menu() --> adding widget to inv: {each}")
             b_icon = IconButton(source=icon_map[each[2]],pos_hint={"left":1},size_hint=(.15,None),size=(1,dp(40)))#,color=color_map[each[2]])
             b_name = Button(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
             b_count = Button(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)),background_color=color_map[each[2]])
             
             b_icon.bind(on_press=self.icon_button_pressed)
             b_icon.bind(on_release=self.icon_button_released)
+            #bind info here?
+
 
             self.add_widget(b_icon)
             self.add_widget(b_name)
             self.add_widget(b_count)
+            """
+
+            # b_name = Button(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
+            # b_name.add_widget(Label(text="TESTING"))
+            # self.add_widget(b_name)
+
+            invItem = InventoryItem(pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
+            invItem.add_widget(Label(text="TESTING",text_size = self.size, halign="left", valign="middle"))
+            self.add_widget(invItem)
             
+    def on_press(self):
+        print("GridLayoutInv.on_press()")
+
     def labelPressed(self):
         print("Label has been pressed")
-        print(f"label '' '' has been pressed")
 
     def icon_button_pressed(self,instance):
         print("PRESSED")
@@ -832,7 +863,7 @@ class GridLayoutInv(GridLayoutExample):
 
     def clear_children(self):
         for child in [child for child in self.children]:
-            print(f"StackLayoutInv.clear_children --> child: {child}")
+            # print(f"StackLayoutInv.clear_children --> child: {child}")
             self.remove_widget(child)
         pass
 
@@ -841,7 +872,6 @@ class GridLayoutInv(GridLayoutExample):
         children_array = []
         for child in [child for child in self.children]:
             children_array.append(child)
-        print(children_array)
 
     def test_add_widget(self):
         print("TESTING ADD WIGET FUNC")
@@ -954,11 +984,11 @@ class BoxLayoutExample(BoxLayout):
         discoveryName, discoveryTable = gen.generateTable(self.validated_text)
         fetchD = gen.fetchDiscovery(discoveryName, discoveryTable)
         self.discoveryName, self.discoveryTable = discoveryName, discoveryTable
-        print("APP DISCOVERYNAME AND DISCOVERYTABLE")
+        # print("APP DISCOVERYNAME AND DISCOVERYTABLE")
         # print(App.discoveryName)
         # print(App.discoveryTable)
-        print(self.discoveryName)
-        print(self.discoveryTable)
+        # print(self.discoveryName)
+        # print(self.discoveryTable)
         discoveredNothing = False
         if discoveryTable == 'weapon':
             dI = discoveryGen.DiscoveryWeapon(*fetchD)
@@ -984,7 +1014,7 @@ class BoxLayoutExample(BoxLayout):
         if discoveredNothing == False:
             BardcodeApp.hide_widget(self,self.ids.boxlayout_bringLeave,dohide=False) #False
             BardcodeApp.hide_widget(self,self.ids.my_text_input,dohide=True) #False
-            print("DISCOVERED SOMETHING!!!!! YAYAYAYY!")
+            # print("DISCOVERED SOMETHING!!!!! YAYAYAYY!")
             # self.Inv.on_inv_button_click()
             # pI = playerInventory.PlayerInventory()
             # pI.addToInventory(dI.id, discoveryTable)
@@ -1022,14 +1052,15 @@ class BardcodeApp(App):
     discoveryTable = StringProperty()
     def build(self):
         # self.icon = 'images/sword_pixel.png'
-        print("****BUILD*******")
+        # print("****BUILD*******")
+        pass
 
     def on_stats_button_click(self):
-        print("on_stats_button_click(self)")
+        # print("on_stats_button_click(self)")
         self.activeMenu = "Stats"
 
     def on_inv_button_click(self):
-        print("on_inv_button_click(self)")
+        # print("on_inv_button_click(self)")
         inv = playerInventory.PlayerInventory()
         # print(inv.fetchInventory())
         self.activeMenu = "Inv"
@@ -1040,12 +1071,12 @@ class BardcodeApp(App):
 
 
     def on_quests_button_click(self):
-        print("on_quests_button_click(self)")
+        # print("on_quests_button_click(self)")
         self.activeMenu = "Quests"
         # self.hide_widget("Label1",dohide=True) #doesnt work
 
     def on_settings_button_click(self):
-        print('on_settings_button_click(self)')
+        # print('on_settings_button_click(self)')
         self.activeMenu = "Settings"
 
 
