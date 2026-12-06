@@ -805,6 +805,12 @@ class GridLayoutInv(GridLayoutExample):
   
     def on_menu(self,instance,value):
         print("GridLayoutInv.on_menu()")
+        # color_map = {
+        #             'weapon': 'cc863d'
+        #             ,'armor': 'cc863d'
+        #             ,'consumable': 'cc863d'
+        #             ,'misc': 'cc863d'
+        #         }
         color_map = {
                     'weapon': 'ff0000'
                     ,'armor': 'ffa500'

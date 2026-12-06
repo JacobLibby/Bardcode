@@ -5,6 +5,8 @@
 - PLAYER INVENTORY
     - distinguish items and categories
     - remove items
+    - icons instead of text?
+        - on-hover item name and info?
 
 - QUESTS
     - add quests to questlog
