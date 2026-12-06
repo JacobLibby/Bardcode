@@ -636,16 +636,25 @@ class StackLayoutInv(StackLayoutExample):
             # wid.opacity  = 0
     
 class InventoryItem(BoxLayout,Button):
-    ii_icon = Label()
+    itemID = StringProperty()
+    itemName = StringProperty()
+    table = StringProperty()
+    
 
     def on_press(self):
         print("InventoryIndex.on_press()")
+        print(f"itemID: {self.itemID}, itemName: {self.itemName}, table: {self.table}, count: {self.count}")
+        
 
     def on_release(self):
         print("InventoryIndex.on_release()")
         
-    def __init__(self, **kwargs):
+    def __init__(self,itemID,itemName,table,count, **kwargs):
         super().__init__(**kwargs)
+        self.itemID = itemID
+        self.itemName = itemName
+        self.table = table
+        self.count = count        
         
 
 
@@ -831,8 +840,25 @@ class GridLayoutInv(GridLayoutExample):
             # b_name.add_widget(Label(text="TESTING"))
             # self.add_widget(b_name)
 
-            invItem = InventoryItem(pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
-            invItem.add_widget(Label(text="TESTING",text_size = self.size, halign="left", valign="middle"))
+            invItem = InventoryItem(pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]],itemID=each[0],itemName=each[1],table=each[2],count=each[3])
+            icon_anchor = AnchorLayout(anchor_x='left',anchor_y='center')
+            # name_anchor = AnchorLayout(anchor_x='center',anchor_y='center')
+            # count_anchor = AnchorLayout(anchor_x='right',anchor_y='center')
+            b_name = Label(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)))
+            b_icon = Image(source=icon_map[each[2]],pos_hint={"left":1},size_hint=(.15,None),size=(1,dp(40)))#,color=color_map[each[2]])
+            b_count = Label(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)))
+            invItem.add_widget(b_icon)
+            # invItem.add_widget(icon_anchor)
+            
+            invItem.add_widget(b_name)
+            invItem.add_widget(b_count)
+            
+            # invItem.add_widget(name_anchor)
+            # invItem.add_widget(count_anchor)
+
+
+
+            # invItem.add_widget(Label(text="TESTING",text_size = self.size, halign="left", valign="middle"))
             self.add_widget(invItem)
             
     def on_press(self):
