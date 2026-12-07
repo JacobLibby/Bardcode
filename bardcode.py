@@ -114,60 +114,6 @@ class ScrollViewExample(ScrollView):
             # wid.opacity  = 0
 
 
-"""
-    def build(self):
-        if self.id == "scrollViewInv":
-            color_map = {
-                        'weapon': 'ff0000'
-                        ,'armor': 'ffa500'
-                        ,'consumable': 'ffff00'
-                        ,'misc': '00ff00'
-                    }
-            icon_map = {
-                'weapon': 'W'
-                ,'armor': 'A'
-                ,'consumable': 'C'
-                ,'misc': 'M'
-            }
-            list = playerInventory.PlayerInventory().fetchInventory()
-            for each in list:
-                print(each)
-                # b.bind(on_ref_press=self.labelPressed)
-                # f = FloatLayout(size_hint=(1,None),size=(1,dp(40)))
-                b_icon = Button(text=str(f"{str(icon_map[each[2]])}"),pos_hint={"left":1},size_hint=(.15,None),size=(1,dp(40)),background_color=color_map[each[2]])
-                b_name = Button(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
-                b_count = Button(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)),background_color=color_map[each[2]])
-
-                # f.add_widget(b_icon)
-                # f.add_widget(b_name)
-                # # f.add_widget(b_count)
-
-                # self.add_widget(f)
-                self.add_widget(b_icon)
-                self.add_widget(b_name)
-                self.add_widget(b_count)
-                # b = Button(text=str(f"{str(each[1])}    count: {each[3]}"),size_hint=(1,None),size=(1,dp(40)),background_color=color_map[each[2]])
-                # self.add_widget(b)
-                
-        elif self.id == "scrollViewQuests":
-            print("Show quests")
-            list = ['Quest'] 
-            for each in list:
-                print(each)
-                b = Button(text=str(each),size_hint=(1,None),size=(1,dp(40)),background_color="0000ff")
-                self.add_widget(b)
-            # should quests be in player inventory?
-            App.hideWidget(self,True)
-        elif self.id == "scrollViewStats":
-            print("Show stats")
-            list = ['Stats','Stats','Stats']
-            for each in list:
-                print(each)
-                b = Button(text=str(each),size_hint=(1,None),size=(1,dp(40)),background_color="ff00ff")
-                self.add_widget(b)
-            App.hideWidget(self,True)
-"""
-
 
 def singleton(class_):
     instances = {}
@@ -293,12 +239,6 @@ class BackgroundButton(ButtonBehavior, Label):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        
-        
-    """
-        BardcodeApp.hide_widget(self,self.ids.btn_bring,dohide=True)
-        BardcodeApp.hide_widget(self,self.ids.btn_leave,dohide=True)
-    """
 
     
 
@@ -363,33 +303,6 @@ class StackLayoutExample(StackLayout):
             # print("StackLayoutExample.on_menu()")
             stackLI = GridLayoutInv()
             stackLI.on_menu()
-            # color_map = {
-            #             'weapon': 'ff0000'
-            #             ,'armor': 'ffa500'
-            #             ,'consumable': 'ffff00'
-            #             ,'misc': '00ff00'
-            #         }
-            # icon_map = {
-            #     'weapon': 'images/cursor_blade2.png'
-            #     ,'armor': 'images/armor_icon.png'
-            #     ,'consumable': 'images/consumable_icon.png'
-            #     ,'misc': 'images/misc_icon.png'
-            # }
-            # list = playerInventory.PlayerInventory().fetchInventory()
-            # for each in list:
-            #     b_icon = IconButton(source=icon_map[each[2]],pos_hint={"left":1},size_hint=(.15,None),size=(1,dp(40)))#,color=color_map[each[2]])
-            #     b_name = Button(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
-            #     b_count = Button(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)),background_color=color_map[each[2]])
-
-            #     b_icon.bind(on_press=self.icon_button_pressed)
-            #     b_icon.bind(on_release=self.icon_button_released)
-
-
-            #     self.add_widget(b_icon)
-            #     self.add_widget(b_name)
-            #     self.add_widget(b_count)
-            # print("Show inv")
-            pass
         elif self.menu == "Quests":
             # print("Show quests")
             list = ['Quest'] 
@@ -545,15 +458,6 @@ class StackLayoutInv(StackLayoutExample):
             self.add_widget(b_name)
             self.add_widget(b_count)
 
-            # b_icon = Image(source=icon_map[each[2]],pos_hint={"center":1},size_hint=(1,None),size=(1,dp(40)))#,color=color_map[each[2]])
-            # b_name = BackgroundButton(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.3,None),size=(1,dp(40)),opacity=.2)
-            # b_count = Button(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)),background_color=color_map[each[2]])
-            
-            # b_icon.bind(on_press=self.icon_button_pressed)
-            # b_icon.bind(on_release=self.icon_button_released)
-            # b_icon.add_widget(b_count)
-            # b_icon.add_widget(b_name)
-            # self.add_widget(b_icon)
 
             
     def on_press(self):
@@ -656,8 +560,26 @@ class InventoryItem(BoxLayout,Button):
         self.table = table
         self.count = count        
         
+class StatsItem(BoxLayout,Button):
+    itemID = StringProperty()
+    itemName = StringProperty()
+    table = StringProperty()
+    
 
+    def on_press(self):
+        print("StatsIndex.on_press()")
+        print(f"itemID: {self.itemID}, itemName: {self.itemName}, table: {self.table}, count: {self.count}")
+        
 
+    def on_release(self):
+        print("StatsIndex.on_release()")
+        
+    def __init__(self,itemID,itemName,table,count, **kwargs):
+        super().__init__(**kwargs)
+        self.itemID = itemID
+        self.itemName = itemName
+        self.table = table
+        self.count = count     
 
 class GridLayoutExample(GridLayout):
     showing = StringProperty()
@@ -679,31 +601,6 @@ class GridLayoutExample(GridLayout):
             print("GridLayoutExample.on_menu()")
             stackLI = GridLayoutInv()
             stackLI.on_menu()
-            # color_map = {
-            #             'weapon': 'ff0000'
-            #             ,'armor': 'ffa500'
-            #             ,'consumable': 'ffff00'
-            #             ,'misc': '00ff00'
-            #         }
-            # icon_map = {
-            #     'weapon': 'images/cursor_blade2.png'
-            #     ,'armor': 'images/armor_icon.png'
-            #     ,'consumable': 'images/consumable_icon.png'
-            #     ,'misc': 'images/misc_icon.png'
-            # }
-            # list = playerInventory.PlayerInventory().fetchInventory()
-            # for each in list:
-            #     b_icon = IconButton(source=icon_map[each[2]],pos_hint={"left":1},size_hint=(.15,None),size=(1,dp(40)))#,color=color_map[each[2]])
-            #     b_name = Button(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
-            #     b_count = Button(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)),background_color=color_map[each[2]])
-
-            #     b_icon.bind(on_press=self.icon_button_pressed)
-            #     b_icon.bind(on_release=self.icon_button_released)
-
-
-            #     self.add_widget(b_icon)
-            #     self.add_widget(b_name)
-            #     self.add_widget(b_count)
             print("Show inv")
             pass
         elif self.menu == "Quests":
@@ -736,8 +633,6 @@ class GridLayoutExample(GridLayout):
         
     def update(self):
         print("StackLayoutExample:update()")
-        list = []
-        # self.clear_widgets()
         if App.showing == self.menu:
             self.visibility = True
             self.hide_widget(self.id,False)
@@ -754,8 +649,6 @@ class GridLayoutExample(GridLayout):
         # print("StackLayoutExample:do_layout")
         
         super().do_layout(*largs)
-        # print("DO LAYOUT")
-        # print(f'\t*largs: {largs}')
         # self.showing = widget.value
         if type(largs[0]) != float:
             self.showing = largs[0].value
