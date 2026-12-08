@@ -549,7 +549,6 @@ class InventoryItem(BoxLayout,Button):
         print("InventoryIndex.on_press()")
         print(f"itemID: {self.itemID}, itemName: {self.itemName}, table: {self.table}, count: {self.count}")
         
-
     def on_release(self):
         print("InventoryIndex.on_release()")
         
@@ -570,7 +569,6 @@ class StatsItem(BoxLayout,Button):
         print("StatsIndex.on_press()")
         print(f"itemID: {self.itemID}, itemName: {self.itemName}, table: {self.table}, count: {self.count}")
         
-
     def on_release(self):
         print("StatsIndex.on_release()")
         
@@ -590,8 +588,6 @@ class GridLayoutExample(GridLayout):
         print("GridLayoutExample.__init__()")
         # super(StackLayoutExample,self).__init__(**kwargs) # 
         super().__init__(**kwargs)
-        
-
 
     def on_menu(self,instance,value):
         print("IN FUNCTION GridLayoutExample.on_menu()")
@@ -620,7 +616,6 @@ class GridLayoutExample(GridLayout):
                 b = Button(text=str(each),size_hint=(1,None),size=(1,dp(40)),background_color="ff00ff")
                 self.add_widget(b)
 
-
     def labelPressed(self):
         print("Label has been pressed")
         print(f"label '' '' has been pressed")
@@ -643,7 +638,6 @@ class GridLayoutExample(GridLayout):
     def clear_widgets(self, children=None):
         print("StackLayoutExample:clear_widgets()")
         return super().clear_widgets(children)
-
 
     def do_layout(self, *largs):
         # print("StackLayoutExample:do_layout")
@@ -687,7 +681,6 @@ class GridLayoutInv(GridLayoutExample):
     uniqueItemCount = -1
     inventory = {}
     
-
 
     def __init__(self,**kwargs):
         print("GridLayoutInv.__init__()")
@@ -844,10 +837,8 @@ class StackLayoutQuests(StackLayoutExample):
     pass
 class StackLayoutSettings(StackLayoutExample):
     pass
-
 class AnchorLayoutExample(AnchorLayout):
     pass
-
 class StackLayoutIndex(BackgroundButton):
     pass
 
@@ -909,11 +900,7 @@ class BoxLayoutExample(BoxLayout):
         discoveryName, discoveryTable = gen.generateTable(self.validated_text)
         fetchD = gen.fetchDiscovery(discoveryName, discoveryTable)
         self.discoveryName, self.discoveryTable = discoveryName, discoveryTable
-        # print("APP DISCOVERYNAME AND DISCOVERYTABLE")
-        # print(App.discoveryName)
-        # print(App.discoveryTable)
-        # print(self.discoveryName)
-        # print(self.discoveryTable)
+        
         discoveredNothing = False
         if discoveryTable == 'weapon':
             dI = discoveryGen.DiscoveryWeapon(*fetchD)
@@ -934,19 +921,12 @@ class BoxLayoutExample(BoxLayout):
             dI = discoveryGen.DiscoveryEncounter(*fetchD)
             self.validated_text = (f'You stumble upon [color=ff00ff]{dI.name}[/color]!\n\n{dI.description}, I should make the Encounter and referenced tables')
         else:
-            discoveredNothing = True
+            discoveredNothing = True # Discovered 'nothing'
             self.validated_text = ('You found nothing...\n\ntry again?')
-        if discoveredNothing == False:
-            BardcodeApp.hide_widget(self,self.ids.boxlayout_bringLeave,dohide=False) #False
-            BardcodeApp.hide_widget(self,self.ids.my_text_input,dohide=True) #False
-            # print("DISCOVERED SOMETHING!!!!! YAYAYAYY!")
-            # self.Inv.on_inv_button_click()
-            # pI = playerInventory.PlayerInventory()
-            # pI.addToInventory(dI.id, discoveryTable)
 
-
-        # discoveryData = gen.fetchDiscovery(discoveryName, discoveryTable)
-        # self.validated_text = discoveryData[]
+        if discoveredNothing == False: # Discovered something (not 'nothing')
+            BardcodeApp.hide_widget(self,self.ids.boxlayout_bringLeave,dohide=False)
+            BardcodeApp.hide_widget(self,self.ids.my_text_input,dohide=True)
         else:
             BardcodeApp.hide_widget(self,self.ids.boxlayout_bringLeave,dohide=True)
             BardcodeApp.hide_widget(self,self.ids.my_text_input,dohide=False)
