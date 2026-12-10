@@ -831,7 +831,13 @@ class GridLayoutInv(GridLayoutExample):
             # wid.opacity  = 0
             
 
+@singleton
+class GridLayoutStats(GridLayoutExample):
+    pass
 
+@singleton
+class GridLayoutQuests(GridLayoutExample):
+    pass
 
 class StackLayoutQuests(StackLayoutExample):
     pass

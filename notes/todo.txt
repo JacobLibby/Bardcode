@@ -1,6 +1,17 @@
+====================\
+=== CURRENT FOCUS ===\
+======================\
+
+- Copy inventoryItem logic for Stats and Quests
+
+
+
+
 =================\
 === NEXT STEPS ===\
 ===================\
+
+
 
 - PLAYER INVENTORY
     - distinguish items and categories
