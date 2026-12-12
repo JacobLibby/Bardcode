@@ -195,11 +195,21 @@ class BackgroundButton(ButtonBehavior, Label):
     def on_press(self):
         # print(f"BackgroundButton:on_press -- {self.text}")
         if self.text == "BRING this with me":
+            print(f"***BUTTON PRESSED: {self.text}")
+            print(f"BardcodeApp.discoveryName: {BardcodeApp.discoveryName}")
+            print(f"BardcodeApp.discoveryTable: {BardcodeApp.discoveryTable}")
             # print(f"add this to inventory --> pI.addToInventory({BardcodeApp.discoveryName}, {BardcodeApp.discoveryTable})")
             pI = playerInventory.PlayerInventory()
             # print(f"StackLayoutExample().ids['StackLayoutExampleInv']: {StackLayoutExample().on_menu(StackLayoutExample.ids.StackLayoutExampleInv)}")
             # stack_inv = App.root.ids.StackLayoutExampleInv
             pI.addToInventory(BardcodeApp.discoveryName, BardcodeApp.discoveryTable)
+
+            # HOW TO UPDATE INVENTORY ITEMS?
+            gridInv = GridLayoutInv()
+            gridInv.on_menu(any,any)
+            # gridInv.clear_children()
+            # gridInv.clear_widgets()
+
             """
             IF app.active_menu == "Inv":
                 requery the db
@@ -229,8 +239,9 @@ class BackgroundButton(ButtonBehavior, Label):
             # 2. add widgets
         elif self.text == "LEAVE this behind":
             # print("not adding this to inventory, leaving it behind")
-            sLI = StackLayoutInv()
-            sLI.print_children()
+            # sLI = StackLayoutInv()
+            # sLI.print_children()
+            pass
         elif self.text == "ADD to quest log":
             pass
         elif self.text == "REJECT this quest":
@@ -628,7 +639,7 @@ class GridLayoutExample(GridLayout):
         print("RELEASED")
         
     def update(self):
-        print("StackLayoutExample:update()")
+        print("GridLayoutExample:update()")
         if App.showing == self.menu:
             self.visibility = True
             self.hide_widget(self.id,False)
@@ -637,7 +648,7 @@ class GridLayoutExample(GridLayout):
             self.hide_widget(self.id,True)
 
     def clear_widgets(self, children=None):
-        print("StackLayoutExample:clear_widgets()")
+        print("GridLayoutExample:clear_widgets()")
         return super().clear_widgets(children)
 
     def do_layout(self, *largs):
@@ -1019,6 +1030,8 @@ class BoxLayoutExample(BoxLayout):
         gen = discoveryGen.discovery()
         
         discoveryName, discoveryTable = gen.generateTable(self.validated_text)
+        BardcodeApp.discoveryName = discoveryName
+        BardcodeApp.discoveryTable = discoveryTable
         fetchD = gen.fetchDiscovery(discoveryName, discoveryTable)
         self.discoveryName, self.discoveryTable = discoveryName, discoveryTable
         
@@ -1046,10 +1059,15 @@ class BoxLayoutExample(BoxLayout):
             self.validated_text = ('You found nothing...\n\ntry again?')
 
         if discoveredNothing == False: # Discovered something (not 'nothing')
-            BardcodeApp.hide_widget(self,self.ids.boxlayout_bringLeave,dohide=False)
-            BardcodeApp.hide_widget(self,self.ids.my_text_input,dohide=True)
+            if discoveryTable in ('weapon', 'armor', 'consumable', 'misc'):
+                BardcodeApp.hide_widget(self,self.ids.boxlayout_bringLeave,dohide=False)
+                BardcodeApp.hide_widget(self,self.ids.my_text_input,dohide=True)
+            elif discoveryTable in ('quest'):
+                BardcodeApp.hide_widget(self,self.ids.boxlayout_addQuestIgnore,dohide=False)
+                BardcodeApp.hide_widget(self,self.ids.my_text_input,dohide=True)
         else:
             BardcodeApp.hide_widget(self,self.ids.boxlayout_bringLeave,dohide=True)
+            BardcodeApp.hide_widget(self,self.ids.boxlayout_addQuestIgnore,dohide=True)
             BardcodeApp.hide_widget(self,self.ids.my_text_input,dohide=False)
 
         widget.text = ""
@@ -1074,8 +1092,8 @@ class MainWidget(Widget):
 # need to have "App" suffix AND reference
 class BardcodeApp(App):
     activeMenu = "Inv"
-    discoveryName = StringProperty()
-    discoveryTable = StringProperty()
+    discoveryName = ""
+    discoveryTable = ""
     def build(self):
         # self.icon = 'images/sword_pixel.png'
         # print("****BUILD*******")

@@ -111,9 +111,9 @@ class discovery:
                         if probTable['name'] in ('weapon','armor','consumable','misc'):
                             print("NEED TO REMOVE ADDING TO INVENTORY FROM WITHIN Discovery class")
                             # print(f"++++++++++++discoveryGent.discovery.generateTable()")
-                            pI = playerInventory.PlayerInventory()
-                            pI.addToInventory(key,probTable['name'])
-                            print(f"key: [{key}] - type:{type(key)}, probTable['name']: [{probTable['name']}] - type:{type(probTable['name'])}")
+                            # pI = playerInventory.PlayerInventory()
+                            # pI.addToInventory(key,probTable['name'])
+                            # print(f"key: [{key}] - type:{type(key)}, probTable['name']: [{probTable['name']}] - type:{type(probTable['name'])}")
 
                         else:
                             # When found NOTHING, returns an int
