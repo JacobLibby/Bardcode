@@ -203,10 +203,15 @@ class BackgroundButton(ButtonBehavior, Label):
             # print(f"StackLayoutExample().ids['StackLayoutExampleInv']: {StackLayoutExample().on_menu(StackLayoutExample.ids.StackLayoutExampleInv)}")
             # stack_inv = App.root.ids.StackLayoutExampleInv
             pI.addToInventory(BardcodeApp.discoveryName, BardcodeApp.discoveryTable)
-
+            print(f'  PRINTING INVENTORY AFTER pI.addToInventory:\n{pI.fetchInventory()}\n  END PRINTING INVENTORY')
             # HOW TO UPDATE INVENTORY ITEMS?
-            gridInv = GridLayoutInv()
-            gridInv.on_menu(any,any)
+            # on_menu prints out inv correctly, but it doesn't seem to print updated count. Maybe order is wrong and inventory is being updated after inventory UI is updated.
+            
+            
+            # gridInv = GridLayoutInv()
+            # gridInv.on_menu(any,any)
+
+
             # gridInv.clear_children()
             # gridInv.clear_widgets()
 
@@ -700,6 +705,12 @@ class GridLayoutInv(GridLayoutExample):
         super().__init__(**kwargs)
         self.cols = 1 # CHANGED was 3
         self.on_menu(any,any)
+
+
+    def addToInv(self):
+        pI = playerInventory.PlayerInventory()
+        pI.addToInventory(BardcodeApp.discoveryName, BardcodeApp.discoveryTable)
+
   
     def on_menu(self,instance,value):
         print("GridLayoutInv.on_menu()")
@@ -722,7 +733,9 @@ class GridLayoutInv(GridLayoutExample):
             ,'misc': 'images/misc_icon.png'
         }
         list = playerInventory.PlayerInventory().fetchInventory()
-        self.clear_widgets()
+        # self.clear_widgets()
+        
+
         for each in list:
             """
             # print(f"StackLayoutInv.on_menu() --> adding widget to inv: {each}")
@@ -745,7 +758,7 @@ class GridLayoutInv(GridLayoutExample):
             # self.add_widget(b_name)
 
             invItem = InventoryItem(pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]],itemID=each[0],itemName=each[1],table=each[2],count=each[3])
-            icon_anchor = AnchorLayout(anchor_x='left',anchor_y='center')
+            # icon_anchor = AnchorLayout(anchor_x='left',anchor_y='center')
             # name_anchor = AnchorLayout(anchor_x='center',anchor_y='center')
             # count_anchor = AnchorLayout(anchor_x='right',anchor_y='center')
             b_name = Label(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)))
@@ -764,7 +777,7 @@ class GridLayoutInv(GridLayoutExample):
 
             # invItem.add_widget(Label(text="TESTING",text_size = self.size, halign="left", valign="middle"))
             self.add_widget(invItem)
-            
+
     def on_press(self):
         print("GridLayoutInv.on_press()")
 

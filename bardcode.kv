@@ -1,4 +1,5 @@
 
+
 MenuScreen:
     name: "menu" 
     
@@ -193,7 +194,8 @@ MenuScreen:
             # height: self.text_size[1]
             on_press: GridLayoutInv.on_menu(any,any)
             on_press:print(f'DISCOVERY NAME: {root.discoveryName}, DISCOVERY TABLE: {root.discoveryTable}');app.hide_widget(boxlayout_bringLeave,dohide=True);app.hide_widget(my_text_input,dohide=False)
-            # ;PlayerInventory.addToInventory(root.discoveryName,root.discoveryTable)
+            on_press: GridLayoutInv.addToInv()
+            # on_press: PlayerInventory.addToInventory(root.discoveryName,root.discoveryTable)
         BackgroundButton:
             id:btn_leave
             text: "LEAVE this behind"
@@ -264,7 +266,7 @@ MenuScreen:
             # height: self.text_size[1]
             on_press: GridLayoutQuests.on_menu(any,any)
             on_press:print(f'DISCOVERY NAME: {root.discoveryName}, DISCOVERY TABLE: {root.discoveryTable}');app.hide_widget(boxlayout_addQuestIgnore,dohide=True);app.hide_widget(my_text_input,dohide=False)
-            # ;PlayerInventory.addToInventory(root.discoveryName,root.discoveryTable)
+            # on_press:PlayerInventory.addToInventory(root.discoveryName,root.discoveryTable)
         BackgroundButton:
             id:btn_ignoreQuest
             text: "IGNORE quest"
