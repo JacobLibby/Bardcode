@@ -14,6 +14,7 @@ from kivy.uix.pagelayout import PageLayout
 from kivy.properties import StringProperty, BooleanProperty, ListProperty
 import discoveryGen
 import playerInventory
+import playerStats
 import logging
 from kivy.uix.behaviors import ButtonBehavior
 from kivy.uix.image import Image
@@ -833,7 +834,121 @@ class GridLayoutInv(GridLayoutExample):
 
 @singleton
 class GridLayoutStats(GridLayoutExample):
-    pass
+    def __init__(self,**kwargs):
+        print("GridLayoutStats.__init__()")
+        # super(GridLayoutInv,self).__init__(**kwargs)
+        super().__init__(**kwargs)
+        self.cols = 1 # CHANGED was 3
+        self.on_menu(any,any)
+    
+    def on_menu(self,instance,value):
+        print("GridLayoutStats.on_menu()")
+        # color_map = {
+        #             'weapon': 'cc863d'
+        #             ,'armor': 'cc863d'
+        #             ,'consumable': 'cc863d'
+        #             ,'misc': 'cc863d'
+        #         }
+        color_map = {
+                    'attack': 'ff0000'
+                    ,'defense': 'ffa500'
+                    ,'health': 'ffff00'
+                    
+                    ,'misc': '00ff00'
+                }
+        icon_map = {
+            'attack': 'images/cursor_blade2.png'
+            ,'defense': 'images/armor_icon.png'
+            ,'health': 'images/consumable_icon.png'
+            
+            ,'misc': 'images/misc_icon.png'
+        }
+        list = playerStats.PlayerStats().fetchStats()
+        self.clear_widgets()
+        for each in list:
+            
+
+            statsItem = InventoryItem(pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]],itemID=each[0],itemName=each[1],table=each[2],count=each[3])
+            b_name = Label(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)))
+            b_icon = Image(source=icon_map[each[2]],pos_hint={"left":1},size_hint=(.15,None),size=(1,dp(40)))#,color=color_map[each[2]])
+            b_count = Label(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)))
+            statsItem.add_widget(b_icon)
+            # invItem.add_widget(icon_anchor)
+            
+            statsItem.add_widget(b_name)
+            statsItem.add_widget(b_count)
+            
+            # invItem.add_widget(name_anchor)
+            # invItem.add_widget(count_anchor)
+
+
+
+            # invItem.add_widget(Label(text="TESTING",text_size = self.size, halign="left", valign="middle"))
+            self.add_widget(invItem)
+            
+    def on_press(self):
+        print("GridLayoutInv.on_press()")
+
+    def labelPressed(self):
+        print("Label has been pressed")
+
+    def icon_button_pressed(self,instance):
+        print("PRESSED")
+
+    def icon_button_released(self,instance):
+        print("RELEASED")
+        
+    def update(self):
+        print("StackLayoutInv:update()")
+        if App.showing == self.menu:
+            self.visibility = True
+            self.hide_widget(self.id,False)
+        else:
+            self.visibility = False
+            self.hide_widget(self.id,True)
+
+
+    # def clear_widgets(self, children=None):
+    #     print("StackLayoutInv:clear_widgets()")
+    #     return super().clear_widgets(children)
+
+    def clear_children(self):
+        for child in [child for child in self.children]:
+            # print(f"StackLayoutInv.clear_children --> child: {child}")
+            self.remove_widget(child)
+        pass
+
+    def print_children(self):
+        print("StackLayoutInv.print_children()")
+        children_array = []
+        for child in [child for child in self.children]:
+            children_array.append(child)
+
+    def test_add_widget(self):
+        print("TESTING ADD WIGET FUNC")
+        test_btn = Button(text="TESTING ON_PRESS add widget",pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)))
+        self.add_widget(test_btn)
+
+    def do_layout(self, *largs):
+        # print("StackLayoutExample:do_layout")
+        
+        super().do_layout(*largs)
+        if type(largs[0]) != float:
+            self.showing = largs[0].value
+            # print(f"self.showing: {self.showing}")
+            self.update()
+            if self.showing == "Inv":
+                print("INV")
+                # b = Button(text="ADDING",size_hint=(1,None),size=(1,dp(40)))
+                # self.add_widget(b)
+            else:
+                print(f'StackLayoutExample:do_layout(): self.showing: {self.showing}')
+                # self.orientation = "lr-tb"
+                # for i in range(0,100):
+                #     #size = dp(100)
+                #     #b = Button(text=str(i+1),size_hint=(None,None),size=(size,size))
+                #     b = Button(text=str(i+1),size_hint=(1,None),size=(1,dp(40)))
+                #     self.add_widget(b)
 
 @singleton
 class GridLayoutQuests(GridLayoutExample):
