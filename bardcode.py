@@ -733,7 +733,7 @@ class GridLayoutInv(GridLayoutExample):
             ,'misc': 'images/misc_icon.png'
         }
         list = playerInventory.PlayerInventory().fetchInventory()
-        # self.clear_widgets()
+        self.clear_widgets()
         
 
         for each in list:
