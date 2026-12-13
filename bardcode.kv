@@ -295,7 +295,7 @@ MenuScreen:
             # height: self.text_size[1]
             on_press:print(f'DISCOVERY NAME: {root.discoveryName}, DISCOVERY TABLE: {root.discoveryTable}');app.hide_widget(boxlayout_addQuestIgnore,dohide=True);app.hide_widget(my_text_input,dohide=False)
             # on_release:Clock.schedule_once(,.5);
-            on_release:my_text_input.on_text_validate("")
+            # on_release:my_text_input.on_text_validate("")
     TextInput:
         id: my_text_input
         font_name: "fonts/ofont.ru_Fixedsys.ttf"

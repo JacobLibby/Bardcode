@@ -889,8 +889,7 @@ class GridLayoutStats(GridLayoutExample):
         }
         list = playerStats.PlayerStats().fetchStats()
         self.clear_widgets()
-        for each in list:
-            
+        for each in list:\
 
             statsItem = InventoryItem(pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]],itemID=each[0],itemName=each[1],table=each[2],count=each[3])
             b_name = Label(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)))
@@ -908,7 +907,7 @@ class GridLayoutStats(GridLayoutExample):
 
 
             # invItem.add_widget(Label(text="TESTING",text_size = self.size, halign="left", valign="middle"))
-            self.add_widget(invItem)
+            self.add_widget(statsItem)
             
     def on_press(self):
         print("GridLayoutInv.on_press()")
@@ -976,7 +975,167 @@ class GridLayoutStats(GridLayoutExample):
 
 @singleton
 class GridLayoutQuests(GridLayoutExample):
-    pass
+    instance = None
+    uniqueItemCount = -1
+    inventory = {}
+    
+
+    def __init__(self,**kwargs):
+        print("GridLayoutInv.__init__()")
+        # super(GridLayoutInv,self).__init__(**kwargs)
+        super().__init__(**kwargs)
+        self.cols = 1 # CHANGED was 3
+        self.on_menu(any,any)
+
+
+    def addToInv(self):
+        pI = playerInventory.PlayerInventory()
+        pI.addToInventory(BardcodeApp.discoveryName, BardcodeApp.discoveryTable)
+
+    
+    def on_menu(self,instance,value):
+        print("GridLayoutInv.on_menu()")
+        # color_map = {
+        #             'weapon': 'cc863d'
+        #             ,'armor': 'cc863d'
+        #             ,'consumable': 'cc863d'
+        #             ,'misc': 'cc863d'
+        #         }
+        color_map = {
+                    'weapon': 'ff0000'
+                    ,'armor': 'ffa500'
+                    ,'consumable': 'ffff00'
+                    ,'misc': '00ff00'
+                }
+        icon_map = {
+            'weapon': 'images/cursor_blade2.png'
+            ,'armor': 'images/armor_icon.png'
+            ,'consumable': 'images/consumable_icon.png'
+            ,'misc': 'images/misc_icon.png'
+        }
+        list = playerInventory.PlayerInventory().fetchInventory()
+        self.clear_widgets()
+        
+
+        for each in list:
+            """
+            # print(f"StackLayoutInv.on_menu() --> adding widget to inv: {each}")
+            b_icon = IconButton(source=icon_map[each[2]],pos_hint={"left":1},size_hint=(.15,None),size=(1,dp(40)))#,color=color_map[each[2]])
+            b_name = Button(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
+            b_count = Button(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)),background_color=color_map[each[2]])
+            
+            b_icon.bind(on_press=self.icon_button_pressed)
+            b_icon.bind(on_release=self.icon_button_released)
+            #bind info here?
+
+
+            self.add_widget(b_icon)
+            self.add_widget(b_name)
+            self.add_widget(b_count)
+            """
+
+            # b_name = Button(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
+            # b_name.add_widget(Label(text="TESTING"))
+            # self.add_widget(b_name)
+
+            invItem = InventoryItem(pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]],itemID=each[0],itemName=each[1],table=each[2],count=each[3])
+            # icon_anchor = AnchorLayout(anchor_x='left',anchor_y='center')
+            # name_anchor = AnchorLayout(anchor_x='center',anchor_y='center')
+            # count_anchor = AnchorLayout(anchor_x='right',anchor_y='center')
+            b_name = Label(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)))
+            b_icon = Image(source=icon_map[each[2]],pos_hint={"left":1},size_hint=(.15,None),size=(1,dp(40)))#,color=color_map[each[2]])
+            b_count = Label(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)))
+            invItem.add_widget(b_icon)
+            # invItem.add_widget(icon_anchor)
+            
+            invItem.add_widget(b_name)
+            invItem.add_widget(b_count)
+            
+            # invItem.add_widget(name_anchor)
+            # invItem.add_widget(count_anchor)
+
+
+
+            # invItem.add_widget(Label(text="TESTING",text_size = self.size, halign="left", valign="middle"))
+            self.add_widget(invItem)
+
+    def on_press(self):
+        print("GridLayoutInv.on_press()")
+
+    def labelPressed(self):
+        print("Label has been pressed")
+
+    def icon_button_pressed(self,instance):
+        print("PRESSED")
+
+    def icon_button_released(self,instance):
+        print("RELEASED")
+        
+    def update(self):
+        print("StackLayoutInv:update()")
+        if App.showing == self.menu:
+            self.visibility = True
+            self.hide_widget(self.id,False)
+        else:
+            self.visibility = False
+            self.hide_widget(self.id,True)
+
+
+    # def clear_widgets(self, children=None):
+    #     print("StackLayoutInv:clear_widgets()")
+    #     return super().clear_widgets(children)
+
+    def clear_children(self):
+        for child in [child for child in self.children]:
+            # print(f"StackLayoutInv.clear_children --> child: {child}")
+            self.remove_widget(child)
+        pass
+
+    def print_children(self):
+        print("StackLayoutInv.print_children()")
+        children_array = []
+        for child in [child for child in self.children]:
+            children_array.append(child)
+
+    def test_add_widget(self):
+        print("TESTING ADD WIGET FUNC")
+        test_btn = Button(text="TESTING ON_PRESS add widget",pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)))
+        self.add_widget(test_btn)
+
+    def do_layout(self, *largs):
+        # print("StackLayoutExample:do_layout")
+        
+        super().do_layout(*largs)
+        if type(largs[0]) != float:
+            self.showing = largs[0].value
+            # print(f"self.showing: {self.showing}")
+            self.update()
+            if self.showing == "Inv":
+                print("INV")
+                # b = Button(text="ADDING",size_hint=(1,None),size=(1,dp(40)))
+                # self.add_widget(b)
+            else:
+                print(f'StackLayoutExample:do_layout(): self.showing: {self.showing}')
+                # self.orientation = "lr-tb"
+                # for i in range(0,100):
+                #     #size = dp(100)
+                #     #b = Button(text=str(i+1),size_hint=(None,None),size=(size,size))
+                #     b = Button(text=str(i+1),size_hint=(1,None),size=(1,dp(40)))
+                #     self.add_widget(b)
+
+    def hide_widget(self,wid, dohide=True):
+        if hasattr(wid, 'saved_attrs'):
+            if not dohide:
+                wid.height, wid.width, wid.size_hint_x, wid.size_hint_y, wid.opacity, wid.disabled = wid.saved_attrs
+                # wid.opacity = wid.saved_attrs
+
+                del wid.saved_attrs
+        elif dohide:
+            wid.saved_attrs = wid.height, wid.width, wid.size_hint_x, wid.size_hint_y, wid.opacity, wid.disabled
+            # wid.saved_attrs = wid.opacity
+            wid.height, wid.width, wid.size_hint_x, wid.size_hint_y, wid.opacity, wid.disabled = 0, 0, None, None, 0, True
+            # wid.opacity  = 0
+                
 
 class StackLayoutQuests(StackLayoutExample):
     pass
