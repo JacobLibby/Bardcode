@@ -1018,22 +1018,6 @@ class GridLayoutQuests(GridLayoutExample):
         
 
         for each in list:
-            """
-            # print(f"StackLayoutInv.on_menu() --> adding widget to inv: {each}")
-            b_icon = IconButton(source=icon_map[each[2]],pos_hint={"left":1},size_hint=(.15,None),size=(1,dp(40)))#,color=color_map[each[2]])
-            b_name = Button(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
-            b_count = Button(text=str(f"x{each[3]}"),pos_hint={"right":1},size_hint=(.15,None),size=(1,dp(40)),background_color=color_map[each[2]])
-            
-            b_icon.bind(on_press=self.icon_button_pressed)
-            b_icon.bind(on_release=self.icon_button_released)
-            #bind info here?
-
-
-            self.add_widget(b_icon)
-            self.add_widget(b_name)
-            self.add_widget(b_count)
-            """
-
             # b_name = Button(text=str(f"{str(each[1])}"),pos_hint={"x":.15},size_hint=(.7,None),size=(1,dp(40)),background_color=color_map[each[2]])
             # b_name.add_widget(Label(text="TESTING"))
             # self.add_widget(b_name)
